@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Tasks - Superadmin</title>
+</head>
+<body>
+    <h1>All Tasks in the System</h1>
+
+    {% if tasks %}
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Assigned To</th>
+                <th>Created By</th>
+                <th>Status</th>
+                <th>Created At</th>
+            </tr>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.category }}</td>
+                <td>{{ task.assigned_to.username }}</td>
+                <td>{{ task.created_by.username }}</td>
+                <td>{{ task.status }}</td>
+                <td>{{ task.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No tasks have been assigned yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'superadmin_dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

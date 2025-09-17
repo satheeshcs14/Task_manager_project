@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Task Manager{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'superadmin_dashboard' %}">Dashboard</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <hr>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

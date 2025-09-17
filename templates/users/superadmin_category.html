@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Members</title>
+</head>
+<body>
+    <h1>Category Members</h1>
+    <a href="{% url 'superadmin_dashboard' %}">Back to Dashboard</a>
+    <hr>
+
+    {% for category, roles_dict in category_users.items %}
+        <h2>{{ category }}</h2>
+        {% for role, users in roles_dict.items %}
+            {% if users %}
+                <h3>{{ role }}</h3>
+                <ul>
+                    {% for user in users %}
+                        <a href="{% url 'assign_task' user.id %}">{{ user.username }}</a>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endfor %}
+        <hr>
+    {% endfor %}
+</body>
+</html>

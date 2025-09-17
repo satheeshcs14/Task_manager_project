@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+      .center-text {
+        text-align: center;
+      }
+    </style>
+    
+    <title>Superadmin Dashboard</title>
+</head>
+<body>
+     
+    <h1 class="center-text">Welcome, Superadmin {{ request.user.username }}</h1>
+    <h2 class="center-text" ><p>You have full system control.</p></h2>
+
+   <h3 class="center-text"> <ul>
+        <br><a href="{% url 'admin:index' %}">Go to Django Admin</a></br>
+        <br><a href="{% url 'superadmin_category' %}">Category</a></br>
+        <br><a href="{% url 'superadmin_view_tasks' %}">View the Task</a></br>
+        <br><a href="#">View System Reports</a></br>
+    </ul></h3>
+
+   <br> <a href="{% url 'logout' %}">Logout</a></br>
+</body>
+</html>

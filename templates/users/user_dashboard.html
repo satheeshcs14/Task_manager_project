@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ request.user.username }}</h1>
+    <p>This is your personal dashboard.</p>
+
+    <ul>
+        <li><a href="{% url 'user_view_tasks' %}">My Tasks</a></li>
+        <li><a href="#">Update Profile</a></li>
+    </ul>
+
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>

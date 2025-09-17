@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, Admin {{ request.user.username }}</h1>
+    <p>You can manage users and tasks.</p>
+
+    <ul>  
+        <li><a href="{% url 'admin_view_tasks' %}">View the Task</a></li>
+        <li><a href="{% url 'admin_assign_user_list' %}">Assign Tasks</a></li>
+
+    </ul>
+
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
